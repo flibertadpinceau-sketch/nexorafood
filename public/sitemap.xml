@@ -1,15 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.nexorafood.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/"/>
   </url>
   <url>
     <loc>https://www.nexorafood.com/articulos/ia-y-cultivos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/ia-y-cultivos"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/articulos/ia-y-cultivos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/ia-y-cultivos"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/articulos/ia-y-cultivos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/ia-y-cultivos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/ia-y-cultivos"/>
   </url>
   <url>
     <loc>https://www.nexorafood.com/articulos/sistema-alimentario</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/sistema-alimentario"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/articulos/sistema-alimentario</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/sistema-alimentario"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/articulos/sistema-alimentario</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/sistema-alimentario"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/sistema-alimentario"/>
   </url>
   <url>
     <loc>https://www.nexorafood.com/articulos/cultura-y-comida</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/cultura-y-comida"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/articulos/cultura-y-comida</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/cultura-y-comida"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/articulos/cultura-y-comida</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/articulos/cultura-y-comida"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/articulos/cultura-y-comida"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/privacidad</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/privacidad"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/privacidad</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/privacidad"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/privacidad</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/privacidad"/>
   </url>
 </urlset>

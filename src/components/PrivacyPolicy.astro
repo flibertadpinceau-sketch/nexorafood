@@ -1,0 +1,214 @@
+---
+// Política de privacidad de NexoraFood (es / en / fr).
+// Redactada para cumplir lo esencial de la Ley 25 de Québec.
+// Si cambias los datos que pide el formulario, actualiza esta página.
+interface Props {
+  lang: 'es' | 'en' | 'fr';
+}
+const { lang } = Astro.props;
+
+const updated = { es: '14 de octubre de 2026', en: 'October 14, 2026', fr: '14 octobre 2026' }[lang];
+---
+
+<article class="privacy">
+  {lang === 'es' && (
+    <Fragment>
+      <h1>Política de privacidad</h1>
+      <p class="updated">Última actualización: {updated}</p>
+
+      <p>En NexoraFood respetamos tu privacidad. Esta página explica qué datos personales recopilamos, para qué los usamos, dónde se guardan y cuáles son tus derechos. Aplicamos la <em>Ley sobre la protección de la información personal en el sector privado</em> de Québec (Ley 25).</p>
+
+      <h2>Responsable de la protección de la información personal</h2>
+      <p>La editora de NexoraFood es la persona responsable de la protección de tu información personal. Puedes escribirle a <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a> para cualquier pregunta, solicitud o queja.</p>
+
+      <h2>Qué datos recopilamos</h2>
+      <p>Solo cuando te suscribes a nuestro boletín:</p>
+      <ul>
+        <li><strong>Obligatorios:</strong> nombre y correo electrónico.</li>
+        <li><strong>Opcionales:</strong> país de origen, país de residencia, rango de edad, tipo de alimentación y comida favorita. Puedes dejarlos en blanco.</li>
+      </ul>
+      <p>No usamos cookies de seguimiento, ni herramientas de publicidad, ni analítica que te identifique.</p>
+
+      <h2>Para qué los usamos</h2>
+      <ul>
+        <li><strong>Nombre y correo:</strong> enviarte nuestros análisis cuando publicamos algo nuevo.</li>
+        <li><strong>Datos opcionales:</strong> elaborar estadísticas internas y generales sobre nuestra audiencia para orientar los temas que cubrimos. No los usamos para perfilarte individualmente ni para publicidad.</li>
+      </ul>
+      <p>Usamos tus datos solo con tu consentimiento, que nos das al marcar la casilla del formulario. No vendemos, alquilamos ni compartimos tus datos con terceros con fines comerciales.</p>
+
+      <h2>Dónde se guardan</h2>
+      <p>Los datos del formulario se guardan en una base de datos de <a href="https://supabase.com" rel="noopener">Supabase</a>, un proveedor de servicios en la nube. El sitio está alojado en <a href="https://vercel.com" rel="noopener">Vercel</a>, que puede registrar datos técnicos de las visitas (como la dirección IP) para el funcionamiento y la seguridad del sitio. Estos proveedores pueden almacenar la información fuera de Québec; solo trabajamos con proveedores que aplican medidas de seguridad reconocidas. El acceso a los datos está protegido y limitado a la editora de NexoraFood.</p>
+
+      <h2>Cuánto tiempo los conservamos</h2>
+      <p>Conservamos tus datos mientras estés suscrito o suscrita. Si te das de baja, los eliminamos en un plazo máximo de 30 días.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Puedes, en cualquier momento:</p>
+      <ul>
+        <li>consultar los datos que tenemos sobre ti;</li>
+        <li>corregirlos;</li>
+        <li>retirar tu consentimiento y darte de baja;</li>
+        <li>pedir que eliminemos tus datos.</li>
+      </ul>
+      <p>Para hacerlo, escribe a <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a>. Te responderemos en un plazo máximo de 30 días. Si no estás satisfecho o satisfecha con nuestra respuesta, puedes presentar una queja ante la <a href="https://www.cai.gouv.qc.ca" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+
+      <h2>Incidentes de seguridad</h2>
+      <p>Si ocurriera un incidente que pusiera en riesgo tus datos, te avisaríamos y lo notificaríamos a las autoridades cuando la ley lo exija.</p>
+
+      <h2>Cambios a esta política</h2>
+      <p>Si cambiamos esta política, actualizaremos la fecha de arriba. Si el cambio es importante, lo comunicaremos a las personas suscritas.</p>
+    </Fragment>
+  )}
+
+  {lang === 'en' && (
+    <Fragment>
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated: {updated}</p>
+
+      <p>NexoraFood respects your privacy. This page explains what personal information we collect, why we use it, where it is stored and what your rights are. We follow Québec's <em>Act respecting the protection of personal information in the private sector</em> (Law 25).</p>
+
+      <h2>Person responsible for personal information</h2>
+      <p>The editor of NexoraFood is the person responsible for protecting your personal information. You can write to <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a> with any question, request or complaint.</p>
+
+      <h2>What we collect</h2>
+      <p>Only when you subscribe to our newsletter:</p>
+      <ul>
+        <li><strong>Required:</strong> name and email address.</li>
+        <li><strong>Optional:</strong> country of origin, country of residence, age range, type of diet and favourite food. You can leave them blank.</li>
+      </ul>
+      <p>We do not use tracking cookies, advertising tools or analytics that identify you.</p>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li><strong>Name and email:</strong> to send you our analyses when we publish something new.</li>
+        <li><strong>Optional information:</strong> to produce general, internal statistics about our audience that guide the topics we cover. We do not use it to profile you individually or for advertising.</li>
+      </ul>
+      <p>We only use your information with your consent, which you give by ticking the box on the form. We do not sell, rent or share your information with third parties for commercial purposes.</p>
+
+      <h2>Where it is stored</h2>
+      <p>Form data is stored in a database hosted by <a href="https://supabase.com" rel="noopener">Supabase</a>, a cloud service provider. The site is hosted by <a href="https://vercel.com" rel="noopener">Vercel</a>, which may log technical visit data (such as IP addresses) for the operation and security of the site. These providers may store information outside Québec; we only work with providers that apply recognized security measures. Access to the data is protected and limited to the editor of NexoraFood.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep your information for as long as you are subscribed. If you unsubscribe, we delete it within 30 days.</p>
+
+      <h2>Your rights</h2>
+      <p>At any time, you can:</p>
+      <ul>
+        <li>access the information we hold about you;</li>
+        <li>correct it;</li>
+        <li>withdraw your consent and unsubscribe;</li>
+        <li>ask us to delete your information.</li>
+      </ul>
+      <p>To do so, write to <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a>. We will reply within 30 days. If you are not satisfied with our response, you can file a complaint with the <a href="https://www.cai.gouv.qc.ca" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+
+      <h2>Security incidents</h2>
+      <p>If an incident ever put your information at risk, we would notify you and report it to the authorities where the law requires.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy, we will update the date above. If the change is significant, we will let subscribers know.</p>
+    </Fragment>
+  )}
+
+  {lang === 'fr' && (
+    <Fragment>
+      <h1>Politique de confidentialité</h1>
+      <p class="updated">Dernière mise à jour : {updated}</p>
+
+      <p>NexoraFood respecte votre vie privée. Cette page explique quels renseignements personnels nous recueillons, à quelles fins nous les utilisons, où ils sont conservés et quels sont vos droits. Nous appliquons la <em>Loi sur la protection des renseignements personnels dans le secteur privé</em> du Québec (Loi 25).</p>
+
+      <h2>Responsable de la protection des renseignements personnels</h2>
+      <p>L'éditrice de NexoraFood est la personne responsable de la protection de vos renseignements personnels. Vous pouvez lui écrire à <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a> pour toute question, demande ou plainte.</p>
+
+      <h2>Renseignements recueillis</h2>
+      <p>Uniquement lorsque vous vous abonnez à notre infolettre :</p>
+      <ul>
+        <li><strong>Obligatoires :</strong> nom et adresse courriel.</li>
+        <li><strong>Facultatifs :</strong> pays d'origine, pays de résidence, tranche d'âge, type d'alimentation et plat préféré. Vous pouvez les laisser vides.</li>
+      </ul>
+      <p>Nous n'utilisons ni témoins (cookies) de suivi, ni outils publicitaires, ni outils d'analyse permettant de vous identifier.</p>
+
+      <h2>Utilisation</h2>
+      <ul>
+        <li><strong>Nom et courriel :</strong> vous envoyer nos analyses lorsque nous publions du nouveau contenu.</li>
+        <li><strong>Renseignements facultatifs :</strong> produire des statistiques internes et générales sur notre auditoire afin d'orienter nos sujets. Nous ne les utilisons pas pour établir votre profil individuel ni à des fins publicitaires.</li>
+      </ul>
+      <p>Nous utilisons vos renseignements uniquement avec votre consentement, que vous donnez en cochant la case du formulaire. Nous ne vendons, ne louons ni ne communiquons vos renseignements à des tiers à des fins commerciales.</p>
+
+      <h2>Lieu de conservation</h2>
+      <p>Les données du formulaire sont conservées dans une base de données hébergée par <a href="https://supabase.com" rel="noopener">Supabase</a>, un fournisseur de services infonuagiques. Le site est hébergé par <a href="https://vercel.com" rel="noopener">Vercel</a>, qui peut enregistrer des données techniques de visite (comme l'adresse IP) pour le fonctionnement et la sécurité du site. Ces fournisseurs peuvent conserver les renseignements à l'extérieur du Québec; nous ne faisons appel qu'à des fournisseurs qui appliquent des mesures de sécurité reconnues. L'accès aux données est protégé et réservé à l'éditrice de NexoraFood.</p>
+
+      <h2>Durée de conservation</h2>
+      <p>Nous conservons vos renseignements tant que vous êtes abonné ou abonnée. Si vous vous désabonnez, nous les supprimons dans un délai maximal de 30 jours.</p>
+
+      <h2>Vos droits</h2>
+      <p>En tout temps, vous pouvez :</p>
+      <ul>
+        <li>consulter les renseignements que nous détenons à votre sujet;</li>
+        <li>les faire corriger;</li>
+        <li>retirer votre consentement et vous désabonner;</li>
+        <li>demander la suppression de vos renseignements.</li>
+      </ul>
+      <p>Pour ce faire, écrivez à <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a>. Nous vous répondrons dans un délai maximal de 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez porter plainte auprès de la <a href="https://www.cai.gouv.qc.ca" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+
+      <h2>Incidents de confidentialité</h2>
+      <p>Si un incident mettait vos renseignements en danger, nous vous en aviserions et le signalerions aux autorités lorsque la loi l'exige.</p>
+
+      <h2>Modifications</h2>
+      <p>Si nous modifions cette politique, nous mettrons à jour la date ci-dessus. Si le changement est important, nous en informerons les personnes abonnées.</p>
+    </Fragment>
+  )}
+</article>
+
+<style>
+  .privacy {
+    max-width: var(--max-width-article);
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+
+  .privacy h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .privacy .updated {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+
+  .privacy h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    border-top: 3px solid var(--color-accent);
+    padding-top: 1rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .privacy p,
+  .privacy li {
+    font-size: var(--text-lg);
+  }
+
+  .privacy ul {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .privacy li {
+    margin-bottom: 0.4rem;
+  }
+
+  .privacy a {
+    color: var(--color-header);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+</style>

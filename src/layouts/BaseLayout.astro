@@ -27,11 +27,30 @@ const navLabels: Record<string, { inicio: string; articulos: string; nosotros: s
 const nav = navLabels[lang];
 
 const footerTexts: Record<string, string> = {
-  es: '© 2026 NexoraFood — Sistemas alimentarios y sociedad.',
-  en: '© 2026 NexoraFood — Food systems and society.',
-  fr: '© 2026 NexoraFood — Systèmes alimentaires et société.',
+  es: '© 2026 NexoraFood. Sistemas alimentarios y sociedad.',
+  en: '© 2026 NexoraFood. Food systems and society.',
+  fr: '© 2026 NexoraFood. Systèmes alimentaires et société.',
 };
 
+const privacyLabels: Record<string, string> = {
+  es: 'Política de privacidad',
+  en: 'Privacy policy',
+  fr: 'Politique de confidentialité',
+};
+
+const skipLabels: Record<string, string> = {
+  es: 'Saltar al contenido',
+  en: 'Skip to content',
+  fr: 'Aller au contenu',
+};
+
+const navAria: Record<string, { main: string; lang: string }> = {
+  es: { main: 'Principal', lang: 'Idioma' },
+  en: { main: 'Main', lang: 'Language' },
+  fr: { main: 'Principale', lang: 'Langue' },
+};
+
+const siteUrl = 'https://www.nexorafood.com';
 const home = `${prefixes[lang]}/`;
 const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
 ---
@@ -45,17 +64,27 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
     <title>{title} | NexoraFood</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="canonical" href={`${siteUrl}${langUrl(lang)}`} />
+    <link rel="alternate" hreflang="es" href={`${siteUrl}${langUrl('es')}`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}${langUrl('en')}`} />
+    <link rel="alternate" hreflang="fr" href={`${siteUrl}${langUrl('fr')}`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${langUrl('es')}`} />
+    <!-- Vercel Web Analytics (sin cookies) -->
+    <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
 
+    <a href="#contenido" class="skip-link">{skipLabels[lang]}</a>
+
     <div class="lang-bar">
-      <div class="lang-bar-inner" role="group" aria-label="Seleccionar idioma / Select language / Choisir la langue">
-        <a href={langUrl('es')} class={`lang-btn ${lang === 'es' ? 'is-active' : ''}`} aria-pressed={lang === 'es'}>ES</a>
+      <nav class="lang-bar-inner" aria-label={navAria[lang].lang}>
+        <a href={langUrl('es')} lang="es" hreflang="es" aria-label="Español" class={`lang-btn ${lang === 'es' ? 'is-active' : ''}`} aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
         <span class="lang-sep" aria-hidden="true">|</span>
-        <a href={langUrl('en')} class={`lang-btn ${lang === 'en' ? 'is-active' : ''}`} aria-pressed={lang === 'en'}>EN</a>
+        <a href={langUrl('en')} lang="en" hreflang="en" aria-label="English" class={`lang-btn ${lang === 'en' ? 'is-active' : ''}`} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
         <span class="lang-sep" aria-hidden="true">|</span>
-        <a href={langUrl('fr')} class={`lang-btn ${lang === 'fr' ? 'is-active' : ''}`} aria-pressed={lang === 'fr'}>FR</a>
-      </div>
+        <a href={langUrl('fr')} lang="fr" hreflang="fr" aria-label="Français" class={`lang-btn ${lang === 'fr' ? 'is-active' : ''}`} aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>
+      </nav>
     </div>
 
     <header class="site-header">
@@ -68,7 +97,7 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
           </svg>
           <span class="logo-text">NexoraFood</span>
         </a>
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label={navAria[lang].main}>
           <a href={home}>{nav.inicio}</a>
           <a href={`${home}#articulos`}>{nav.articulos}</a>
           <a href={`${home}#nosotros`}>{nav.nosotros}</a>
@@ -77,13 +106,18 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
       </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
 
     <footer class="site-footer">
       <div class="footer-inner">
         <p>{footerTexts[lang]}</p>
+        <p class="footer-links">
+          <a href={`${prefixes[lang]}/privacidad`}>{privacyLabels[lang]}</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a>
+        </p>
       </div>
     </footer>
 
@@ -108,7 +142,7 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
     font-size: var(--text-xs);
     font-weight: 500;
     letter-spacing: 0.05em;
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.75);
     background: none;
     border: none;
     padding: 6px 2px;
@@ -206,6 +240,20 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
     background-color: var(--color-header);
     padding: var(--space-8);
     margin-top: var(--space-24);
+  }
+
+  .footer-links {
+    margin-top: 0.5rem;
+  }
+
+  .footer-links a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-links span {
+    margin: 0 0.5rem;
   }
 
   .footer-inner {

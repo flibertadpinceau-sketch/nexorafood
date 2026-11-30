@@ -11,6 +11,9 @@
   --color-accent: #7ab648;
   --color-background: #f5f0e8;
   --color-amber: #c8841a;
+  /* Versiones oscuras para TEXTO sobre fondos claros (contraste accesible) */
+  --color-accent-text: #2f5a17;
+  --color-amber-text: #7a4708;
   --color-text: #1a1a1a;
   --color-text-light: #555555;
   --color-border: #d4c9b0;
@@ -77,4 +80,63 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* =============================================
+   Accesibilidad
+   ============================================= */
+
+/* Enlace "Saltar al contenido": invisible hasta que se usa el teclado */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: 1000;
+  background: var(--color-white);
+  color: var(--color-header);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: var(--space-3) var(--space-6);
+  border-radius: 2px;
+}
+.skip-link:focus {
+  left: var(--space-4);
+}
+
+/* Contorno visible al navegar con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #f2c14e;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respeta a quien pide menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
