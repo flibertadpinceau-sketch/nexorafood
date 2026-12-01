@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { metaTexto } from '../../data/articulos';
 
 const articulos = [
   {
@@ -79,6 +80,7 @@ const temas = [
             <span class="card-categoria">{destacado.categoria}</span>
             <h2 class="featured-titulo">{destacado.titulo}</h2>
             <p class="card-desc">{destacado.descripcion}</p>
+            <span class="card-meta">{metaTexto(destacado.slug, 'fr')}</span>
             <span class="card-leer">Lire l'article →</span>
           </div>
         </a>
@@ -99,6 +101,7 @@ const temas = [
               <span class="card-categoria">{art.categoria}</span>
               <h3 class="card-titulo">{art.titulo}</h3>
               <p class="card-desc">{art.descripcion}</p>
+              <span class="card-meta">{metaTexto(art.slug, 'fr')}</span>
               <span class="card-leer">Lire l'article →</span>
             </div>
           </a>
@@ -524,6 +527,12 @@ const temas = [
     color: var(--color-text-light);
     line-height: 1.6;
     flex: 1;
+  }
+  .card-meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--color-text-light);
+    letter-spacing: 0.02em;
   }
   .card-leer {
     font-family: var(--font-sans);

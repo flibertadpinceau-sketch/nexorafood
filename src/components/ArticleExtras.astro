@@ -1,0 +1,105 @@
+---
+// Final de cada artículo: botones para compartir y "Sigue leyendo".
+import { articulos, relacionados, metaTexto, prefijo, type Lang } from '../data/articulos';
+
+interface Props { slug: string; lang: Lang; }
+const { slug, lang } = Astro.props;
+
+const site = 'https://www.nexorafood.com';
+const url = `${site}${prefijo(lang)}/articulos/${slug}`;
+const actual = articulos.find((a) => a.slug === slug);
+const titulo = actual?.textos[lang].titulo ?? 'NexoraFood';
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(titulo);
+
+const L = {
+  es: { compartir: 'Comparte este artículo', copiar: 'Copiar enlace', copiado: 'Enlace copiado', correo: 'Correo', sigue: 'Sigue leyendo', leer: 'Leer artículo →' },
+  en: { compartir: 'Share this article', copiar: 'Copy link', copiado: 'Link copied', correo: 'Email', sigue: 'Keep reading', leer: 'Read article →' },
+  fr: { compartir: 'Partagez cet article', copiar: 'Copier le lien', copiado: 'Lien copié', correo: 'Courriel', sigue: 'Continuez votre lecture', leer: 'Lire l’article →' },
+}[lang];
+
+const redes = [
+  { nombre: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
+  { nombre: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { nombre: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { nombre: 'X', href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { nombre: L.correo, href: `mailto:?subject=${t}&body=${u}` },
+];
+const otros = relacionados(slug);
+---
+
+<section class="extras" aria-label={L.compartir}>
+  <div class="extras-inner">
+    <div class="compartir">
+      <p class="extras-label">{L.compartir}</p>
+      <div class="compartir-botones">
+        {redes.map((r) => (
+          <a class="btn-red" href={r.href} target="_blank" rel="noopener noreferrer">{r.nombre}</a>
+        ))}
+        <button type="button" class="btn-red btn-copiar" data-url={url} data-ok={L.copiado}>{L.copiar}</button>
+      </div>
+      <p class="copiado-aviso" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="sigue">
+      <p class="extras-label">{L.sigue}</p>
+      <div class="sigue-grid">
+        {otros.map((a) => (
+          <a class="sigue-card" href={`${prefijo(lang)}/articulos/${a.slug}`}>
+            <img src={a.imagen} alt="" loading="lazy" />
+            <div class="sigue-body">
+              <span class="sigue-cat">{a.textos[lang].categoria}</span>
+              <h3>{a.textos[lang].titulo}</h3>
+              <span class="sigue-meta">{metaTexto(a.slug, lang)}</span>
+              <span class="sigue-leer">{L.leer}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll('.btn-copiar').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var aviso = b.closest('.compartir').querySelector('.copiado-aviso');
+      try {
+        navigator.clipboard.writeText(b.dataset.url).then(function () { aviso.textContent = b.dataset.ok; });
+      } catch (e) { aviso.textContent = b.dataset.url; }
+    });
+  });
+</script>
+
+<style>
+  .extras { padding: var(--space-12) var(--space-6) var(--space-16); }
+  .extras-inner { max-width: var(--max-width-article); margin: 0 auto; }
+  .extras-label {
+    font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-text);
+    margin-bottom: var(--space-3);
+  }
+  .compartir { border-top: 1px solid var(--color-border); padding-top: var(--space-8); }
+  .compartir-botones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .btn-red {
+    font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 600;
+    color: var(--color-header); background: var(--color-white);
+    border: 1px solid var(--color-border); border-radius: 999px;
+    padding: var(--space-2) var(--space-4); cursor: pointer; text-decoration: none;
+  }
+  .btn-red:hover, .btn-red:focus-visible { border-color: var(--color-accent); color: var(--color-accent-text); }
+  .copiado-aviso { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-accent-text); min-height: 1.4em; margin-top: var(--space-2); }
+  .sigue { margin-top: var(--space-12); }
+  .sigue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); }
+  .sigue-card {
+    display: flex; flex-direction: column; background: var(--color-white);
+    border: 1px solid var(--color-border); border-radius: 6px; overflow: hidden; text-decoration: none; color: inherit;
+  }
+  .sigue-card:hover { border-color: var(--color-accent); }
+  .sigue-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .sigue-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+  .sigue-cat { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
+  .sigue-body h3 { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.3; color: var(--color-text); }
+  .sigue-meta { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-text-light); }
+  .sigue-leer { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-text); }
+</style>
