@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WeeklyFacts from '../../components/WeeklyFacts.astro';
 import { metaTexto } from '../../data/articulos';
 
 const articulos = [
@@ -67,6 +68,8 @@ const temas = [
   <section class="quote-strip">
     <p>"Food systems and society."</p>
   </section>
+
+  <WeeklyFacts lang="en" />
 
   {destacado && (
     <section id="articulos" class="featured-section">

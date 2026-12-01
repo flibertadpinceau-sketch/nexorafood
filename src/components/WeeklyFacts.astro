@@ -1,0 +1,80 @@
+---
+// Bloque del inicio "Esta semana · El mundo, en cuatro datos." (es / en / fr).
+import { ediciones } from '../data/noticias';
+import { fechaTexto, type Lang } from '../data/articulos';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const ed = ediciones[0];
+
+const numeros = {
+  es: ['', 'un dato', 'dos datos', 'tres datos', 'cuatro datos'],
+  en: ['', 'one fact', 'two facts', 'three facts', 'four facts'],
+  fr: ['', 'un chiffre', 'deux chiffres', 'trois chiffres', 'quatre chiffres'],
+}[lang];
+const T = {
+  es: { etiqueta: 'Esta semana', antes: 'El mundo,', en: 'en', actualizado: 'Actualizado el', fuente: 'Fuente' },
+  en: { etiqueta: 'This week', antes: 'The world,', en: 'in', actualizado: 'Updated', fuente: 'Source' },
+  fr: { etiqueta: 'Cette semaine', antes: 'Le monde,', en: 'en', actualizado: 'Mis à jour le', fuente: 'Source' },
+}[lang];
+
+const iconos: Record<string, string> = {
+  chart: '<path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',
+  wheat: '<path d="M12 21V9"/><path d="M12 9c-3 0-4-2-4-5 3 0 4 2 4 5zM12 9c3 0 4-2 4-5-3 0-4 2-4 5zM12 14c-3 0-4-2-4-5 3 0 4 2 4 5zM12 14c3 0 4-2 4-5-3 0-4 2-4 5z"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/>',
+  drop: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/>',
+  ship: '<path d="M3 17l2 3h14l2-3H3zM6 17V9h12v8M12 9V4M9 6h6"/>',
+  fish: '<path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="14" cy="11" r=".8"/>',
+  cup: '<path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+};
+const svg = (k: string) =>
+  `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconos[k] ?? iconos.leaf}</svg>`;
+---
+
+{ed && (
+  <section class="semana" aria-labelledby="semana-titulo">
+    <div class="semana-in">
+      <div class="semana-head">
+        <p class="semana-lab">{T.etiqueta}</p>
+        <h2 id="semana-titulo">{T.antes}<br />{T.en} <em>{numeros[ed.datos.length] ?? numeros[4]}.</em></h2>
+        <p class="semana-fecha">{T.actualizado} <time datetime={ed.fecha}>{fechaTexto(ed.fecha, lang)}</time></p>
+      </div>
+      {ed.datos.map((d) => (
+        <div class="semana-c">
+          <span class="semana-ic" set:html={svg(d.icono)} />
+          <p class="semana-n">{d.cifra[lang]}</p>
+          <p class="semana-t">{d.titulo[lang]}</p>
+          <p class="semana-d">{d.texto[lang]}</p>
+          <a class="semana-s" href={d.url} target="_blank" rel="noopener noreferrer">{T.fuente}: {d.fuente}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .semana { background: var(--color-background); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .semana-in { max-width: var(--max-width); margin: 0 auto; padding: 44px 32px; display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); align-items: start; }
+  .semana-lab { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.22em; color: var(--color-accent-text); text-transform: uppercase; display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .semana-lab::before { content: ''; width: 28px; height: 1px; background: var(--color-accent-text); }
+  .semana-head h2 { font-family: var(--font-display); font-size: 38px; line-height: 1.05; color: var(--color-text); margin: 0; }
+  .semana-head em { color: var(--color-accent); font-style: italic; }
+  .semana-fecha { font-family: var(--font-sans); font-size: 12px; color: var(--color-text-light); margin-top: 12px; }
+  .semana-c { border-left: 1px solid var(--color-border); padding: 0 22px; color: var(--color-header); }
+  .semana-ic { display: block; }
+  .semana-n { font-family: var(--font-display); font-size: 30px; color: var(--color-accent-text); margin: 12px 0 2px; line-height: 1; }
+  .semana-t { font-family: var(--font-sans); font-weight: 700; font-size: 14px; color: var(--color-text); margin: 4px 0 6px; }
+  .semana-d { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; color: var(--color-text-light); margin: 0; }
+  .semana-s { display: inline-block; font-family: var(--font-sans); font-size: 11px; color: var(--color-accent-text); margin-top: 8px; text-decoration: underline; }
+  @media (max-width: 900px) {
+    .semana-in { grid-template-columns: 1fr 1fr; gap: 26px 0; padding: 36px 20px; }
+    .semana-head { grid-column: 1 / -1; }
+    .semana-c { padding: 0 14px; }
+    .semana-c:nth-child(even) { border-left: none; padding-left: 0; }
+    .semana-head h2 { font-size: 32px; }
+  }
+</style>
