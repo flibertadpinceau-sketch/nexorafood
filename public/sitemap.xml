@@ -126,4 +126,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/sobre-nosotros"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/sobre-nosotros"/>
   </url>
+  <url>
+    <loc>https://www.nexorafood.com/esta-semana</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/esta-semana"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/esta-semana</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/esta-semana"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/esta-semana</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/esta-semana"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/esta-semana"/>
+  </url>
 </urlset>
