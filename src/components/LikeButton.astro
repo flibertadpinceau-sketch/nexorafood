@@ -1,0 +1,78 @@
+---
+// Botón "Me gusta" (corazón). Guarda solo un contador por artículo en Supabase.
+// En este navegador se recuerda si ya diste "me gusta" (localStorage), sin cuentas ni datos personales.
+import type { Lang } from '../data/articulos';
+interface Props { slug: string; lang: Lang; }
+const { slug, lang } = Astro.props;
+const L = {
+  es: { dar: 'Me gusta', quitar: 'Quitar me gusta', pregunta: '¿Te gustó este artículo?' },
+  en: { dar: 'Like', quitar: 'Remove like', pregunta: 'Did you enjoy this article?' },
+  fr: { dar: 'J’aime', quitar: 'Retirer le j’aime', pregunta: 'Cet article vous a plu ?' },
+}[lang];
+---
+
+<div class="like-wrap">
+  <p class="like-pregunta">{L.pregunta}</p>
+  <button type="button" class="like-btn" data-slug={slug} data-dar={L.dar} data-quitar={L.quitar} aria-pressed="false" aria-label={L.dar}>
+    <svg class="like-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+      <path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.1c2.2-.2 4 1 6 3.2 2-2.2 3.8-3.4 6-3.2 3.9.4 5.6 4.5 4 7.6C19.5 16.4 12 21 12 21z" />
+    </svg>
+    <span class="like-total" aria-live="polite"></span>
+  </button>
+  <slot />
+</div>
+
+<script is:inline>
+  (function () {
+    var URL = 'https://epcjjdxjsxoztyromaip.supabase.co';
+    var KEY = 'sb_publishable_L-wr7TlNHcjtn83Q0mtHlw_ekq8DiKv';
+    var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+    function guardado(slug) { try { return localStorage.getItem('nf-like-' + slug) === '1'; } catch (e) { return false; } }
+    function guardar(slug, v) { try { v ? localStorage.setItem('nf-like-' + slug, '1') : localStorage.removeItem('nf-like-' + slug); } catch (e) {} }
+    document.querySelectorAll('.like-btn').forEach(function (b) {
+      var slug = b.dataset.slug, totalEl = b.querySelector('.like-total'), total = 0, ocupado = false;
+      function pintar() {
+        var on = guardado(slug);
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', on ? b.dataset.quitar : b.dataset.dar);
+        totalEl.textContent = total > 0 ? String(total) : '';
+      }
+      pintar();
+      fetch(URL + '/rest/v1/me_gusta?select=total&slug=eq.' + encodeURIComponent(slug), { headers: H })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (d) { total = (d[0] && d[0].total) || 0; pintar(); })
+        .catch(function () {});
+      b.addEventListener('click', function () {
+        if (ocupado) return;
+        ocupado = true;
+        var on = !guardado(slug), delta = on ? 1 : -1;
+        guardar(slug, on); total = Math.max(0, total + delta); pintar();
+        if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+        fetch(URL + '/rest/v1/rpc/cambiar_me_gusta', { method: 'POST', headers: H, body: JSON.stringify({ p_slug: slug, p_delta: delta }) })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (n) { if (typeof n === 'number') { total = n; pintar(); } })
+          .catch(function () { guardar(slug, !on); total = Math.max(0, total - delta); pintar(); })
+          .finally(function () { ocupado = false; });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .like-wrap { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-8); }
+  .like-pregunta { flex-basis: 100%; }
+  .like-pregunta { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); }
+  .like-btn {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    background: var(--color-white); border: 1px solid var(--color-border); border-radius: 999px;
+    padding: var(--space-2) var(--space-4); cursor: pointer;
+    font-family: var(--font-sans); font-size: var(--text-base); font-weight: 600; color: var(--color-header);
+  }
+  .like-btn:hover, .like-btn:focus-visible { border-color: #c0392b; }
+  .like-icon path { fill: none; stroke: #c0392b; stroke-width: 2; transition: fill 0.15s; }
+  .like-btn.is-on .like-icon path { fill: #c0392b; }
+  .like-btn.pop .like-icon { animation: latido 0.35s ease; }
+  @keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .like-btn.pop .like-icon { animation: none; } }
+</style>

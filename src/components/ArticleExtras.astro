@@ -1,5 +1,6 @@
 ---
-// Final de cada artículo: botones para compartir y "Sigue leyendo".
+// Final de cada artículo: Me gusta + Compartir, y "Sigue leyendo".
+import LikeButton from './LikeButton.astro';
 import { articulos, relacionados, metaTexto, prefijo, type Lang } from '../data/articulos';
 
 interface Props { slug: string; lang: Lang; }
@@ -9,37 +10,25 @@ const site = 'https://www.nexorafood.com';
 const url = `${site}${prefijo(lang)}/articulos/${slug}`;
 const actual = articulos.find((a) => a.slug === slug);
 const titulo = actual?.textos[lang].titulo ?? 'NexoraFood';
-const u = encodeURIComponent(url);
-const t = encodeURIComponent(titulo);
 
 const L = {
-  es: { compartir: 'Comparte este artículo', copiar: 'Copiar enlace', copiado: 'Enlace copiado', correo: 'Correo', sigue: 'Sigue leyendo', leer: 'Leer artículo →' },
-  en: { compartir: 'Share this article', copiar: 'Copy link', copiado: 'Link copied', correo: 'Email', sigue: 'Keep reading', leer: 'Read article →' },
-  fr: { compartir: 'Partagez cet article', copiar: 'Copier le lien', copiado: 'Lien copié', correo: 'Courriel', sigue: 'Continuez votre lecture', leer: 'Lire l’article →' },
+  es: { compartir: 'Comparte este artículo', compartirBtn: 'Compartir', copiar: 'Copiar enlace', copiado: 'Enlace copiado', correo: 'Correo', sigue: 'Sigue leyendo', leer: 'Leer artículo →' },
+  en: { compartir: 'Share this article', compartirBtn: 'Share', copiar: 'Copy link', copiado: 'Link copied', correo: 'Email', sigue: 'Keep reading', leer: 'Read article →' },
+  fr: { compartir: 'Partagez cet article', compartirBtn: 'Partager', copiar: 'Copier le lien', copiado: 'Lien copié', correo: 'Courriel', sigue: 'Continuez votre lecture', leer: 'Lire l’article →' },
 }[lang];
 
-const redes = [
-  { nombre: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
-  { nombre: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
-  { nombre: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
-  { nombre: 'X', href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
-  { nombre: L.correo, href: `mailto:?subject=${t}&body=${u}` },
-];
 const otros = relacionados(slug);
 ---
 
 <section class="extras" aria-label={L.compartir}>
   <div class="extras-inner">
-    <div class="compartir">
-      <p class="extras-label">{L.compartir}</p>
-      <div class="compartir-botones">
-        {redes.map((r) => (
-          <a class="btn-red" href={r.href} target="_blank" rel="noopener noreferrer">{r.nombre}</a>
-        ))}
-        <button type="button" class="btn-red btn-copiar" data-url={url} data-ok={L.copiado}>{L.copiar}</button>
-      </div>
-      <p class="copiado-aviso" role="status" aria-live="polite"></p>
-    </div>
+    <LikeButton slug={slug} lang={lang}>
+      <button type="button" class="btn-compartir" data-url={url} data-titulo={titulo} data-ok={L.copiado}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{L.compartirBtn}</span>
+      </button>
+      <span class="copiado-aviso" role="status" aria-live="polite"></span>
+    </LikeButton>
 
     <div class="sigue">
       <p class="extras-label">{L.sigue}</p>
@@ -61,9 +50,14 @@ const otros = relacionados(slug);
 </section>
 
 <script is:inline>
-  document.querySelectorAll('.btn-copiar').forEach(function (b) {
+  document.querySelectorAll('.btn-compartir').forEach(function (b) {
     b.addEventListener('click', function () {
-      var aviso = b.closest('.compartir').querySelector('.copiado-aviso');
+      var aviso = b.parentElement.querySelector('.copiado-aviso');
+      var datos = { title: b.dataset.titulo, url: b.dataset.url };
+      if (navigator.share) {
+        navigator.share(datos).catch(function () {});
+        return;
+      }
       try {
         navigator.clipboard.writeText(b.dataset.url).then(function () { aviso.textContent = b.dataset.ok; });
       } catch (e) { aviso.textContent = b.dataset.url; }
@@ -73,22 +67,21 @@ const otros = relacionados(slug);
 
 <style>
   .extras { padding: var(--space-12) var(--space-6) var(--space-16); }
+  .extras-inner { border-top: 1px solid var(--color-border); padding-top: var(--space-8); }
   .extras-inner { max-width: var(--max-width-article); margin: 0 auto; }
   .extras-label {
     font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-text);
     margin-bottom: var(--space-3);
   }
-  .compartir { border-top: 1px solid var(--color-border); padding-top: var(--space-8); }
-  .compartir-botones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .btn-red {
-    font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 600;
-    color: var(--color-header); background: var(--color-white);
-    border: 1px solid var(--color-border); border-radius: 999px;
-    padding: var(--space-2) var(--space-4); cursor: pointer; text-decoration: none;
+  .btn-compartir {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    background: var(--color-white); border: 1px solid var(--color-border); border-radius: 999px;
+    padding: var(--space-2) var(--space-4); cursor: pointer;
+    font-family: var(--font-sans); font-size: var(--text-base); font-weight: 600; color: var(--color-header);
   }
-  .btn-red:hover, .btn-red:focus-visible { border-color: var(--color-accent); color: var(--color-accent-text); }
-  .copiado-aviso { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-accent-text); min-height: 1.4em; margin-top: var(--space-2); }
+  .btn-compartir:hover, .btn-compartir:focus-visible { border-color: var(--color-accent); color: var(--color-accent-text); }
+  .copiado-aviso { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-accent-text); }
   .sigue { margin-top: var(--space-12); }
   .sigue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); }
   .sigue-card {
