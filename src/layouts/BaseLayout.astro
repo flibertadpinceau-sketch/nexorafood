@@ -32,6 +32,12 @@ const footerTexts: Record<string, string> = {
   fr: '© 2026 NexoraFood. Systèmes alimentaires et société.',
 };
 
+const launchTexts: Record<string, string> = {
+  es: 'En línea desde el 19 de junio de 2026',
+  en: 'Online since June 19, 2026',
+  fr: 'En ligne depuis le 19 juin 2026',
+};
+
 const privacyLabels: Record<string, string> = {
   es: 'Política de privacidad',
   en: 'Privacy policy',
@@ -113,6 +119,7 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
     <footer class="site-footer">
       <div class="footer-inner">
         <p>{footerTexts[lang]}</p>
+        <p class="footer-launch"><time datetime="2026-06-19">{launchTexts[lang]}</time></p>
         <p class="footer-links">
           <a href={`${prefixes[lang]}/privacidad`}>{privacyLabels[lang]}</a>
           <span aria-hidden="true">·</span>
