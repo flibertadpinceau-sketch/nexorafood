@@ -1,0 +1,82 @@
+---
+// Página "Sobre nosotros" de NexoraFood (es / en / fr).
+interface Props { lang: 'es' | 'en' | 'fr'; }
+const { lang } = Astro.props;
+
+const T = {
+  es: {
+    h1: 'Sobre NexoraFood',
+    intro: 'NexoraFood es una plataforma editorial independiente que analiza los sistemas alimentarios desde la ciencia, la economía, la cultura y la tecnología. No es un blog de recetas: es un espacio para entender cómo lo que comemos conecta con la sociedad.',
+    quien: 'Quién está detrás',
+    nombre: 'Libertad Macedonio',
+    rol: 'Fundadora y divulgadora',
+    bio: 'Estudió Ingeniería en Alimentos en la Benemérita Universidad Autónoma de Puebla (México) y tiene experiencia en control de calidad de alimentos y bebidas alcohólicas, y en análisis de laboratorio. Cuenta con certificación HACCP. Actualmente trabaja de forma remota.',
+    como: 'Cómo trabajamos',
+    comoTxt: 'Cada artículo se basa en fuentes verificables, que citamos al final. Si encuentras un error, escríbenos y lo corregimos.',
+    contacto: 'Contacto',
+  },
+  en: {
+    h1: 'About NexoraFood',
+    intro: 'NexoraFood is an independent editorial platform that analyzes food systems through science, economics, culture and technology. It is not a recipe blog: it is a space to understand how what we eat connects with society.',
+    quien: 'Who is behind it',
+    nombre: 'Libertad Macedonio',
+    rol: 'Founder and science communicator',
+    bio: 'She studied Food Engineering at the Benemérita Universidad Autónoma de Puebla (Mexico) and has experience in quality control for food and alcoholic beverages, and in laboratory analysis. She holds a HACCP certification. She currently works remotely.',
+    como: 'How we work',
+    comoTxt: 'Every article is based on verifiable sources, which we cite at the end. If you find an error, write to us and we will correct it.',
+    contacto: 'Contact',
+  },
+  fr: {
+    h1: 'À propos de NexoraFood',
+    intro: 'NexoraFood est une plateforme éditoriale indépendante qui analyse les systèmes alimentaires sous l’angle de la science, de l’économie, de la culture et de la technologie. Ce n’est pas un blogue de recettes : c’est un espace pour comprendre comment ce que nous mangeons est lié à la société.',
+    quien: 'Qui est derrière NexoraFood',
+    nombre: 'Libertad Macedonio',
+    rol: 'Fondatrice et vulgarisatrice',
+    bio: 'Elle a étudié le génie alimentaire à la Benemérita Universidad Autónoma de Puebla (Mexique) et possède de l’expérience en contrôle de la qualité des aliments et des boissons alcoolisées, ainsi qu’en analyse de laboratoire. Elle détient une certification HACCP. Elle travaille actuellement à distance.',
+    como: 'Notre façon de travailler',
+    comoTxt: 'Chaque article s’appuie sur des sources vérifiables, que nous citons à la fin. Si vous trouvez une erreur, écrivez-nous et nous la corrigerons.',
+    contacto: 'Contact',
+  },
+}[lang];
+---
+
+<article class="about">
+  <h1>{T.h1}</h1>
+  <p class="lead">{T.intro}</p>
+
+  <h2>{T.quien}</h2>
+  <div class="persona">
+    <img src="/favicon.svg" alt="" class="persona-logo" width="56" height="56" />
+    <div>
+      <p class="persona-nombre">{T.nombre}</p>
+      <p class="persona-rol">{T.rol}</p>
+    </div>
+  </div>
+  <p>{T.bio}</p>
+
+  <h2>{T.como}</h2>
+  <p>{T.comoTxt}</p>
+
+  <h2>{T.contacto}</h2>
+  <p><a href="mailto:contacto@nexorafood.com">contacto@nexorafood.com</a></p>
+</article>
+
+<style>
+  .about {
+    max-width: var(--max-width-article);
+    margin: 0 auto;
+    padding: 4rem 1.5rem 3rem;
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+  .about h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin-bottom: 1rem; }
+  .about h2 { font-family: var(--font-display); font-size: var(--text-xl); border-top: 3px solid var(--color-accent); padding-top: 1rem; margin: 2.5rem 0 0.75rem; }
+  .about p { font-size: var(--text-lg); margin-bottom: 1rem; }
+  .about .lead { font-size: var(--text-xl); }
+  .about a { color: var(--color-accent-text); text-decoration: underline; }
+  .persona { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .persona-logo { border-radius: 12px; background: var(--color-header); padding: 8px; }
+  .persona .persona-nombre { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; line-height: 1.2; }
+  .persona .persona-rol { font-family: var(--font-sans); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); margin: 0; }
+</style>

@@ -106,7 +106,7 @@ const langUrl = (l: 'es' | 'en' | 'fr') => `${prefixes[l]}${path}`;
         <nav class="main-nav" aria-label={navAria[lang].main}>
           <a href={home}>{nav.inicio}</a>
           <a href={`${home}#articulos`}>{nav.articulos}</a>
-          <a href={`${home}#nosotros`}>{nav.nosotros}</a>
+          <a href={`${prefixes[lang]}/sobre-nosotros`}>{nav.nosotros}</a>
         </nav>
         <a href={`${home}#suscribir`} class="nav-cta">{nav.suscribir}</a>
       </div>

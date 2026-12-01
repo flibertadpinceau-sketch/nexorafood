@@ -105,4 +105,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/privacidad"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/privacidad"/>
   </url>
+  <url>
+    <loc>https://www.nexorafood.com/sobre-nosotros</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/sobre-nosotros"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/en/sobre-nosotros</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/sobre-nosotros"/>
+  </url>
+  <url>
+    <loc>https://www.nexorafood.com/fr/sobre-nosotros</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.nexorafood.com/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexorafood.com/en/sobre-nosotros"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.nexorafood.com/fr/sobre-nosotros"/>
+  </url>
 </urlset>
