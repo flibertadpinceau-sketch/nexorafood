@@ -42,12 +42,12 @@ export const ediciones: Edicion[] = [
         cifra: { es: '41 países', en: '41 countries', fr: '41 pays' },
         titulo: { es: 'Necesitan ayuda alimentaria', en: 'Need food assistance', fr: 'Ont besoin d’aide alimentaire' },
         texto: {
-          es: '31 de ellos están en África, según el último informe de cosechas.',
-          en: '31 of them are in Africa, according to the latest crop report.',
-          fr: '31 d’entre eux sont en Afrique, selon le dernier rapport sur les récoltes.',
+          es: '31 de ellos están en África, según la lista de la FAO de noviembre de 2026.',
+          en: '31 of them are in Africa, according to FAO’s November 2026 list.',
+          fr: '31 d’entre eux sont en Afrique, selon la liste de la FAO de novembre 2026.',
         },
-        fuente: 'FAO',
-        url: 'https://www.bizcommunity.com/article/global-food-prices-fall-in-october-as-sugar-rises-for-fourth-month-639621a',
+        fuente: 'FAO (GIEWS)',
+        url: 'https://www.fao.org/giews/country-analysis/external-assistance/en/',
       },
       {
         icono: 'flask',
